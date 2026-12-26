@@ -172,7 +172,7 @@ var telemetry = SimulationTelemetry.Create()
 - **ServerObserver** - Tracks server utilization, loads completed, sojourn time *(requires SetTimeUnit)*
 - **QueueObserver** - Monitors queue occupancy, wait time, throughput (enqueued/dequeued/balked) *(requires SetTimeUnit)*
 - **GeneratorObserver** - Observes load generation rate, inter-arrival time *(requires SetTimeUnit)*
-- **ResourceObserver** - Tracks resource utilization, availability, waiting count
+- **ResourceObserver** - Tracks resource utilization and availability over time, with timestamps of state changes. It does not track a waiting count
 - **SimulationObserver** - Whole-simulation metrics (events executed, clock time, performance)
 
 **Note:** Observers that record time-based histograms (Server, Queue, Generator) require `SetTimeUnit()` to be called during model initialization. This converts simulation time units to seconds for proper OpenTelemetry metric reporting. If not set, an `InvalidOperationException` will be thrown when time-based metrics are recorded.
